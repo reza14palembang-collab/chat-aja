@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat App - Modern & Colorful</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js" type="module"></script>
+</head>
+<body>
+  <div id="loginScreen" class="screen">
+    <div class="login-box">
+      <h2>Selamat Datang</h2>
+      <input type="text" id="usernameInput" placeholder="Masukkan username" maxlength="20" />
+      <button onclick="login()">Masuk</button>
+    </div>
+  </div>
+
+  <div id="appScreen" class="screen hidden">
+    <aside class="sidebar">
+      <div class="profile">
+        <img id="myAvatar" src="https://i.pravatar.cc/150?u=me" />
+        <span id="myName"></span>
+        <div class="mood-indicator" id="myMood" title="Klik untuk ganti mood"></div>
+      </div>
+      <div class="theme-toggle">
+        <label>
+          <input type="checkbox" id="darkToggle" />
+          <span>🌙 Mode Gelap</span>
+        </label>
+      </div>
+      <h3>Pengguna Online</h3>
+      <ul id="userList"></ul>
+      <button onclick="openSecretRoom()">🤐 Secret Room</button>
+    </aside>
+
+    <main class="chat-container">
+      <header class="chat-header">
+        <span id="chatTitle">#umum</span>
+        <button onclick="toggleCustomizer()">🎨 Wallpaper</button>
+      </header>
+
+      <div id="chatWindow" class="chat-window"></div>
+
+      <div class="input-area">
+        <input type="file" id="imageInput" accept="image/*" hidden />
+        <button onclick="document.getElementById('imageInput').click()">📷</button>
+        <button id="micBtn" onclick="startVoice()">🎤</button>
+        <input type="text" id="messageInput" placeholder="Ketik pesan..." autocomplete="off" />
+        <button id="emojiBtn">😀</button>
+        <button onclick="sendMessage()">Kirim</button>
+      </div>
+
+      <emoji-picker id="emojiPicker" class="hidden"></emoji-picker>
+
+      <div id="wallpaperCustomizer" class="customizer hidden">
+        <input type="file" id="wallpaperInput" accept="image/*" />
+        <button onclick="applyWallpaper()">Terapkan</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
